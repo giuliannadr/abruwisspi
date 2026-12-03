@@ -12,13 +12,17 @@ import { porId } from './data/proyectos'
 import { catPorId } from './data/categorias'
 import { startLenis, getLenis, observeReveals, transicion, derivas } from './lib/motion'
 
-// Sitio en varias páginas (2026-11-23), con rutas en el hash:
-//   #/            inicio: portada, categorías, sobre mí
-//   #/c/<id>      una categoría con sus proyectos
-//   #/p/<id>      un proyecto abierto encima de la página en la que se estaba
+// Sitio en varias páginas (2026-11-23). Rutas comunes desde 2026-12-03 (Giuli no quería el /# en el link);
+// el servidor manda todo a index.html (vercel.json):
+//   /             inicio: portada, categorías, sobre mí
+//   /c/<id>       una categoría con sus proyectos
+//   /p/<id>       un proyecto abierto encima de la página en la que se estaba
+// Los links viejos con hash (#/c/<id>) se pasan a la ruta nueva al cargar.
+if (location.hash.startsWith('#/')) history.replaceState(null, '', location.hash.slice(1) || '/')
+
 const leer = () => {
-  const c = location.hash.match(/^#\/c\/([\w-]+)/)
-  const p = location.hash.match(/^#\/p\/([\w-]+)/)
+  const c = location.pathname.match(/^\/c\/([\w-]+)/)
+  const p = location.pathname.match(/^\/p\/([\w-]+)/)
   return {
     pagina: c && catPorId[c[1]] ? c[1] : null,
     abierto: p && porId[p[1]] ? p[1] : null,
@@ -82,7 +86,7 @@ export default function App() {
   const ir = useCallback((id, el) => {
     transicion(() => {
       setPagina(id)
-      history.pushState(null, '', `#/c/${id}`)
+      history.pushState(null, '', `/c/${id}`)
       arriba()
     }, { from: el, to: () => document.querySelector('.pagina [data-pieza]') })
   }, [])
@@ -91,10 +95,10 @@ export default function App() {
     const desde = pagina
     transicion(() => {
       setPagina(null)
-      history.pushState(null, '', location.pathname)
+      history.pushState(null, '', '/')
       // vuelve a la lista de categorías, con la de la que venía a la vista
       requestAnimationFrame(() => {
-        const fila = document.querySelector(`.cat[href="#/c/${desde}"]`)
+        const fila = document.querySelector(`.cat2[href="/c/${desde}"]`)
         const y = (fila ?? document.querySelector('#categorias'))?.getBoundingClientRect().top + scrollY - innerHeight * 0.3
         getLenis()?.scrollTo(y, { immediate: true, force: true })
         window.scrollTo(0, y)
@@ -105,7 +109,7 @@ export default function App() {
   const abrir = useCallback((id, el) => {
     transicion(() => {
       setAbierto(id)
-      history.pushState(null, '', `#/p/${id}`)
+      history.pushState(null, '', `/p/${id}`)
     }, { from: el })
   }, [])
 
@@ -113,7 +117,7 @@ export default function App() {
     const id = abierto
     transicion(() => {
       setAbierto(null)
-      history.pushState(null, '', pagina ? `#/c/${pagina}` : location.pathname)
+      history.pushState(null, '', pagina ? `/c/${pagina}` : '/')
     }, { to: () => piezaVisible(id) })
   }, [abierto, pagina])
 

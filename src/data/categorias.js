@@ -1,5 +1,5 @@
 // Las categorías del sitio (2026-11-23): el inicio muestra estas filas y cada una tiene su página
-// (#/c/<id>). `proyectos` son ids de proyectos.js; `especial` usa una sección propia en vez de la lista
+// (/c/<id>). `proyectos` son ids de proyectos.js; `especial` usa una sección propia en vez de la lista
 // común (música: el disco; cartas: El Principito y el tarot; fotografía: las series y los reels).
 // `portada`: la pieza que la representa (viaja a la página de la categoría).
 // `capas`: el objeto de la mesa del inicio, de atrás para adelante: [imagen, ancho (% de la celda),

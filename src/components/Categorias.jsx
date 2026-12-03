@@ -53,7 +53,7 @@ export default function Categorias({ ir }) {
           <li key={c.id} className="mesa2__lugar" data-reveal style={{ '--i': k % 3 }}>
             <a
               className="cat2"
-              href={`#/c/${c.id}`}
+              href={`/c/${c.id}`}
               data-cat={c.id}
               onClick={(e) => {
                 e.preventDefault()

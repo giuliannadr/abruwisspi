@@ -6,7 +6,7 @@ import Mazo from './Mazo'
 import Fotos from './Fotos'
 import Marca from './Marca'
 
-// Página de una categoría (#/c/<id>): cabeza con el nombre y sus proyectos (la pieza tocada en el inicio
+// Página de una categoría (/c/<id>): cabeza con el nombre y sus proyectos (la pieza tocada en el inicio
 // viaja al primer proyecto), los proyectos y, al final, la categoría siguiente.
 // Las categorías con sección propia usan la suya (música: el disco; cartas: El Principito y el tarot;
 // fotografía: las series). El resto: un pliego por proyecto, con los colores del sitio en orden.
@@ -49,7 +49,7 @@ export default function Categoria({ cat, abrir, ir, inicio }) {
   return (
     <div className="pagina" data-cat={cat.id}>
       <header className="catc">
-        <a className="catc__volver" href="#/" onClick={(e) => { e.preventDefault(); inicio() }}>Inicio</a>
+        <a className="catc__volver" href="/" onClick={(e) => { e.preventDefault(); inicio() }}>Inicio</a>
         <div className="catc__texto">
           <h1 className="catc__h">{cat.nombre}</h1>
           <p className="catc__cuenta">({nombres.length}) {nombres.join(', ')}</p>
