@@ -2885,50 +2885,61 @@ html::-webkit-scrollbar {
   font-size: 12px;
   text-transform: uppercase;
 }
-/* proceso (v4): cada tema es texto + su foto al costado, alternando lados */
+/* proceso (v5, "bloque compacto"): título grande arriba; foto y texto pegados en un bloque de ~920 px,
+   centrado, alternando el lado de la foto. El primer párrafo es el copete. */
 .estudio__tema {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: clamp(28px, 5vw, 88px);
-  align-items: center;
-  padding-bottom: clamp(64px, 9vw, 120px);
+  max-width: 920px;
+  margin-inline: auto;
+  padding-bottom: clamp(64px, 8vw, 112px);
 }
-.estudio__tema--inv .estudio__texto {
-  grid-column: 2;
-  grid-row: 1;
+.estudio__tema-cabeza {
+  margin-bottom: clamp(20px, 2.5vw, 32px);
 }
-.estudio__tema--inv .estudio__tema-foto {
-  grid-column: 1;
-  grid-row: 1;
-}
-.estudio__texto {
-  max-width: 60ch;
-  color: var(--bordo);
-}
-.estudio__texto p {
-  margin: 0 0 14px;
-  font-size: 15px;
-  line-height: 1.6;
-}
-.estudio__texto .estudio__bajada {
-  margin: 0 0 6px;
+.estudio__tema-cabeza .estudio__bajada {
+  margin: 0 0 8px;
   font-weight: 800;
   font-size: 12px;
   text-transform: uppercase;
 }
 .estudio__subtitulo {
-  margin: 0 0 22px;
+  margin: 0;
   font-weight: 900;
   font-stretch: 62%;
   text-transform: uppercase;
-  line-height: 0.9;
-  font-size: clamp(36px, 4vw, 64px);
+  line-height: 0.88;
+  font-size: clamp(44px, 6vw, 88px);
   color: var(--cherry);
 }
-/* la foto nunca más grande que su tamaño real */
+.estudio__tema-cuerpo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(24px, 3.5vw, 48px);
+  align-items: start;
+}
+.estudio__tema--inv .estudio__tema-cuerpo {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.estudio__tema--inv .estudio__tema-foto {
+  order: 2;
+}
+.estudio__texto {
+  max-width: 46ch;
+  color: var(--bordo);
+}
+.estudio__texto p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.estudio__texto .estudio__copete {
+  margin-bottom: 18px;
+  font-weight: 600;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.4;
+}
+/* la foto nunca más grande que su tamaño real, y nunca más de 400 px de ancho en el bloque */
 .estudio__tema-foto {
-  justify-self: center;
-  width: min(100%, var(--fw));
+  width: min(var(--fw), 400px, 42vw);
 }
 .estudio__tema-foto .ampliable,
 .estudio__ref {
@@ -2937,11 +2948,8 @@ html::-webkit-scrollbar {
 }
 .estudio__tema-foto img {
   display: block;
-  width: auto;
-  max-width: 100%;
+  width: 100%;
   height: auto;
-  max-height: min(70svh, 600px);
-  margin-inline: auto;
 }
 /* los seis árboles en fila, apoyados en la misma línea de suelo */
 .estudio__arboles {
@@ -3013,6 +3021,8 @@ html::-webkit-scrollbar {
 }
 /* bocetos: a mano a la izquierda, los tres digitales a la derecha */
 .estudio__tema--bocetos {
+  display: grid;
+  gap: clamp(24px, 3.5vw, 48px);
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   align-items: end;
   max-width: 1120px;
@@ -3194,25 +3204,25 @@ html::-webkit-scrollbar {
   font-size: 12px;
   text-transform: uppercase;
 }
-/* papelería: hoja a la izquierda; sobre (frente y dorso) a la derecha; tarjetas abajo, todo derecho */
+/* papelería: la hoja a la izquierda; a la derecha el sobre y la tarjeta, que se dan vuelta */
 .estudio__papeleria {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: clamp(32px, 4vw, 64px) clamp(24px, 4vw, 64px);
+  gap: clamp(24px, 4vw, 64px);
   align-items: start;
   max-width: 1100px;
   margin-inline: auto;
 }
-.estudio__tarjeta {
-  grid-column: 1 / -1;
-}
-.estudio__par {
+.estudio__giran {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 2.5vw, 32px);
+  gap: clamp(32px, 4vw, 56px);
 }
-.estudio__par--col {
-  grid-template-columns: 1fr;
+.estudio__tarjeta {
+  width: 72%;
+}
+.estudio__papeleria figcaption span {
+  font-weight: 500;
+  text-transform: none;
 }
 .estudio__pieza {
   display: block;
@@ -3224,6 +3234,61 @@ html::-webkit-scrollbar {
   width: 100%;
   height: auto;
 }
+/* el giro: el mismo de las cartas del Principito */
+.girable {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ar);
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 1600px;
+  cursor: pointer;
+}
+.girable__cuerpo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 560ms var(--ease-in-out);
+}
+.girable[data-flip='true'] .girable__cuerpo {
+  transform: rotateY(180deg);
+}
+.girable:hover .girable__cuerpo {
+  transform: rotateY(-8deg);
+}
+.girable[data-flip='true']:hover .girable__cuerpo {
+  transform: rotateY(188deg);
+}
+.girable:focus-visible {
+  outline: 2px solid var(--cherry);
+  outline-offset: 6px;
+}
+.girable__cara {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 14px 28px -20px rgba(33, 19, 5, 0.55);
+}
+.girable__cara img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.girable__cara--dorso {
+  transform: rotateY(180deg);
+}
+@media (hover: none) {
+  .girable:hover .girable__cuerpo { transform: none; }
+  .girable[data-flip='true']:hover .girable__cuerpo { transform: rotateY(180deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .girable__cuerpo { transition: none; }
+}
 @media (max-width: 860px) {
   .estudio__parte {
     padding-bottom: 72px;
@@ -3231,11 +3296,18 @@ html::-webkit-scrollbar {
   .estudio__rotulo {
     margin-bottom: 32px;
   }
-  .estudio__tema,
+  .estudio__tema-cuerpo,
+  .estudio__tema--inv .estudio__tema-cuerpo,
   .estudio__tema--bocetos,
   .estudio__marca {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 24px;
+  }
+  .estudio__tema--inv .estudio__tema-foto {
+    order: 0;
+  }
+  .estudio__tema-foto {
+    width: min(var(--fw), 72%);
   }
   .estudio__byn {
     gap: 12px;
@@ -3250,11 +3322,6 @@ html::-webkit-scrollbar {
   }
   .estudio__reduccion .signo {
     width: calc(var(--w) * 96px);
-  }
-  .estudio__tema--inv .estudio__texto,
-  .estudio__tema--inv .estudio__tema-foto {
-    grid-column: auto;
-    grid-row: auto;
   }
   .estudio__principal {
     grid-row: auto;
@@ -3285,6 +3352,9 @@ html::-webkit-scrollbar {
   }
   .estudio__hoja {
     width: 78%;
+  }
+  .estudio__tarjeta {
+    width: 86%;
   }
   .estudio__circulo {
     width: 26vw;

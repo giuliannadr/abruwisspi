@@ -1,12 +1,38 @@
 // Marca y papelería: Patagonia, el manual de identidad visual de Abril (PDF de 31 páginas, 116 MB).
-// v4 (2026-12-03): las partes siguen el orden del manual: proceso (investigación, exploración, bocetos),
+// v4-v6 (2026-12-03): las partes siguen el orden del manual: proceso (investigación, exploración, bocetos),
 // construcción, marca, normativa cromática, aplicaciones y papelería. Los textos salen de data/patagonia.js.
 // Sigue siendo un estudio limpio sobre el papel claro del sitio; el marrón de la marca queda en las piezas.
 // La marca y los bocetos son PNG transparentes usados como máscara CSS (.signo) para pintarlos.
+import { useState } from 'react'
 import { Ampliable } from './Ampliar'
 import { investigacion, arboles, lugar, referencias, reduccion, paleta } from '../data/patagonia'
 
 const P = (n) => `/img/patagonia/${n}`
+
+// una pieza de papelería con frente y dorso: se da vuelta al tocarla, como las cartas (mismo giro 3D)
+const Girable = ({ nombre, frente, dorso, w, h }) => {
+  const [vuelta, setVuelta] = useState(false)
+  return (
+    <button
+      type="button"
+      className="girable"
+      data-flip={vuelta}
+      style={{ '--ar': w / h }}
+      aria-pressed={vuelta}
+      aria-label={`${nombre}, ${vuelta ? 'dorso' : 'frente'}. Tocá para darlo vuelta.`}
+      onClick={() => setVuelta((v) => !v)}
+    >
+      <span className="girable__cuerpo">
+        <span className="girable__cara">
+          <img src={P(frente)} width={w} height={h} alt="" loading="lazy" decoding="async" />
+        </span>
+        <span className="girable__cara girable__cara--dorso">
+          <img src={P(dorso)} width={w} height={h} alt="" loading="lazy" decoding="async" />
+        </span>
+      </span>
+    </button>
+  )
+}
 const CORTEZA = '#211305'
 
 const Signo = ({ src, ar, className = '', label, color = CORTEZA }) => (
@@ -33,19 +59,24 @@ const Foto = ({ f, className = '' }) => (
   </Ampliable>
 )
 
-// un tema del proceso: título, texto y su foto al costado
+// un tema del proceso (v5, 2026-12-03, "bloque compacto" elegido por Giuli): el título grande arriba;
+// debajo, foto y texto pegados en un bloque angosto y centrado. El primer párrafo es el copete.
 const Tema = ({ t, invertido = false, children }) => (
   <article className={`estudio__tema ${invertido ? 'estudio__tema--inv' : ''}`}>
-    <div className="estudio__texto" data-reveal>
+    <header className="estudio__tema-cabeza" data-reveal>
       <p className="estudio__bajada">{t.bajada}</p>
       <h4 className="estudio__subtitulo">{t.titulo}</h4>
-      {t.texto.map((p) => (
-        <p key={p.slice(0, 24)}>{p}</p>
-      ))}
+    </header>
+    <div className="estudio__tema-cuerpo">
+      <figure className="estudio__tema-foto" data-reveal style={{ '--fw': `${t.foto.w}px` }}>
+        <Foto f={t.foto} />
+      </figure>
+      <div className="estudio__texto" data-reveal style={{ '--i': 1 }}>
+        {t.texto.map((p, i) => (
+          <p key={p.slice(0, 24)} className={i === 0 ? 'estudio__copete' : undefined}>{p}</p>
+        ))}
+      </div>
     </div>
-    <figure className="estudio__tema-foto" data-reveal style={{ '--i': 1, '--fw': `${t.foto.w}px` }}>
-      <Foto f={t.foto} />
-    </figure>
     {children}
   </article>
 )
@@ -73,10 +104,10 @@ export default function Marca() {
         <Tema t={lugar} />
 
         <article className="estudio__tema estudio__tema--ref">
-          <div className="estudio__texto" data-reveal>
+          <header className="estudio__tema-cabeza" data-reveal>
             <p className="estudio__bajada">{referencias.bajada}</p>
             <h4 className="estudio__subtitulo">{referencias.titulo}</h4>
-          </div>
+          </header>
           <ul className="estudio__refs">
             {referencias.fotos.map((f, i) => (
               <li key={f.src} data-reveal style={{ '--i': i }}>
@@ -195,27 +226,24 @@ export default function Marca() {
         <p className="estudio__pie" data-reveal>Maqueta de la marca en volumen</p>
       </Parte>
 
-      {/* papelería (v5): cada pieza separada y derecha, en el orden del manual (hoja, sobre, tarjeta) */}
+      {/* papelería (v6): cada pieza separada y derecha, en el orden del manual. El sobre y la tarjeta
+          se dan vuelta al tocarlos para ver el dorso (pedido de Giuli, como las cartas). */}
       <Parte nombre="Papelería">
         <div className="estudio__papeleria">
           <figure className="estudio__hoja" data-reveal>
             <Foto f={{ src: 'hoja.webp', w: 1400, h: 1980, alt: 'Hoja de documento de Patagonia' }} className="estudio__pieza" />
             <figcaption>Hoja de documento</figcaption>
           </figure>
-          <figure className="estudio__sobre" data-reveal style={{ '--i': 1 }}>
-            <div className="estudio__par estudio__par--col">
-              <Foto f={{ src: 'sobre-frente.webp', w: 1400, h: 700, alt: 'Sobre de Patagonia, frente' }} className="estudio__pieza" />
-              <Foto f={{ src: 'sobre-dorso.webp', w: 1400, h: 700, alt: 'Sobre de Patagonia, dorso' }} className="estudio__pieza" />
-            </div>
-            <figcaption>Sobre · frente y dorso</figcaption>
-          </figure>
-          <figure className="estudio__tarjeta" data-reveal style={{ '--i': 2 }}>
-            <div className="estudio__par">
-              <Foto f={{ src: 'tarjeta-frente.webp', w: 1339, h: 867, alt: 'Tarjeta personal de Patagonia, frente' }} className="estudio__pieza" />
-              <Foto f={{ src: 'tarjeta-dorso.webp', w: 1339, h: 867, alt: 'Tarjeta personal de Patagonia, dorso' }} className="estudio__pieza" />
-            </div>
-            <figcaption>Tarjeta personal · frente y dorso</figcaption>
-          </figure>
+          <div className="estudio__giran">
+            <figure data-reveal style={{ '--i': 1 }}>
+              <Girable nombre="Sobre" frente="sobre-frente.webp" dorso="sobre-dorso.webp" w={1400} h={700} />
+              <figcaption>Sobre <span>· tocalo para ver el dorso</span></figcaption>
+            </figure>
+            <figure className="estudio__tarjeta" data-reveal style={{ '--i': 2 }}>
+              <Girable nombre="Tarjeta personal" frente="tarjeta-frente.webp" dorso="tarjeta-dorso.webp" w={1339} h={867} />
+              <figcaption>Tarjeta personal <span>· tocala para ver el dorso</span></figcaption>
+            </figure>
+          </div>
         </div>
       </Parte>
     </div>
