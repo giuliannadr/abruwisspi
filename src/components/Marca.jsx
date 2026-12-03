@@ -195,21 +195,28 @@ export default function Marca() {
         <p className="estudio__pie" data-reveal>Maqueta de la marca en volumen</p>
       </Parte>
 
+      {/* papelería (v5): cada pieza separada y derecha, en el orden del manual (hoja, sobre, tarjeta) */}
       <Parte nombre="Papelería">
-        <figure data-reveal>
-          <div className="estudio__papeleria">
-            <Ampliable src={P('hoja.webp')} w={1400} h={1980} alt="Hoja membretada" className="estudio__pieza estudio__pieza--hoja">
-              <img src={P('hoja.webp')} width="1400" height="1980" alt="Hoja membretada" loading="lazy" decoding="async" />
-            </Ampliable>
-            <Ampliable src={P('sobre-frente.webp')} w={1400} h={700} alt="Sobre" className="estudio__pieza estudio__pieza--sobre">
-              <img src={P('sobre-frente.webp')} width="1400" height="700" alt="Sobre" loading="lazy" decoding="async" />
-            </Ampliable>
-            <Ampliable src={P('tarjeta-frente.webp')} w={1339} h={867} alt="Tarjeta personal, frente" className="estudio__pieza estudio__pieza--tarjeta">
-              <img src={P('tarjeta-frente.webp')} width="1339" height="867" alt="Tarjeta personal, frente" loading="lazy" decoding="async" />
-            </Ampliable>
-          </div>
-          <figcaption>Hoja de documento, sobre y tarjeta personal</figcaption>
-        </figure>
+        <div className="estudio__papeleria">
+          <figure className="estudio__hoja" data-reveal>
+            <Foto f={{ src: 'hoja.webp', w: 1400, h: 1980, alt: 'Hoja de documento de Patagonia' }} className="estudio__pieza" />
+            <figcaption>Hoja de documento</figcaption>
+          </figure>
+          <figure className="estudio__sobre" data-reveal style={{ '--i': 1 }}>
+            <div className="estudio__par estudio__par--col">
+              <Foto f={{ src: 'sobre-frente.webp', w: 1400, h: 700, alt: 'Sobre de Patagonia, frente' }} className="estudio__pieza" />
+              <Foto f={{ src: 'sobre-dorso.webp', w: 1400, h: 700, alt: 'Sobre de Patagonia, dorso' }} className="estudio__pieza" />
+            </div>
+            <figcaption>Sobre · frente y dorso</figcaption>
+          </figure>
+          <figure className="estudio__tarjeta" data-reveal style={{ '--i': 2 }}>
+            <div className="estudio__par">
+              <Foto f={{ src: 'tarjeta-frente.webp', w: 1339, h: 867, alt: 'Tarjeta personal de Patagonia, frente' }} className="estudio__pieza" />
+              <Foto f={{ src: 'tarjeta-dorso.webp', w: 1339, h: 867, alt: 'Tarjeta personal de Patagonia, dorso' }} className="estudio__pieza" />
+            </div>
+            <figcaption>Tarjeta personal · frente y dorso</figcaption>
+          </figure>
+        </div>
       </Parte>
     </div>
   )

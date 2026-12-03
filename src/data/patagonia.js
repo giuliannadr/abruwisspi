@@ -1,5 +1,5 @@
 // Patagonia, manual de identidad visual de Abril (PDF de 31 páginas, Downloads/PATAGONIA_TP4_TP5_...).
-// Los textos son los del PDF, tal cual; las partes van en el mismo orden que el manual (pedido de Giuli, 2026-12-03):
+// Los textos salen del PDF, resumidos a pedido de Giuli (2026-12-03); las partes van en el mismo orden que el manual (pedido de Giuli, 2026-12-03):
 // proceso → construcción → marca → normativa cromática → aplicaciones → papelería.
 
 export const investigacion = {
@@ -7,10 +7,8 @@ export const investigacion = {
   bajada: 'Investigación conceptual',
   foto: { src: 'tallado.webp', w: 396, h: 554, alt: 'Escultura tallada en un tronco quemado, en la Patagonia' },
   texto: [
-    'La región asignada para desarrollar el trabajo fue la Patagonia Argentina, una zona reconocida por sus paisajes, su diversidad natural y su riqueza cultural. Dentro de este contexto, uno de los temas abordados fue la cultura de los pueblos originarios y su relación con los recursos naturales de la región. Estos pueblos fueron fundamentales en la construcción de la identidad cultural de la Patagonia, ya que desarrollaron formas de vida, costumbres y conocimientos relacionados con el ambiente en el que habitaban.',
-    'En este caso, se destacó la importancia de la madera, un recurso natural que estuvo presente desde hace mucho tiempo en la vida de las comunidades originarias. La utilizaban para fabricar herramientas, recipientes, utensilios y distintos objetos necesarios para la vida cotidiana. También aprovechaban las características de cada árbol según el uso que necesitaban darle, demostrando un gran conocimiento de la naturaleza y de los materiales que tenían a su alcance.',
-    'La madera no era solamente un recurso útil, sino que también formaba parte de sus costumbres, sus conocimientos y sus formas de expresión cultural. Esta relación entre las personas y la naturaleza es una característica importante para comprender la identidad de la Patagonia.',
-    'A partir de esto, se buscó recuperar el valor de la madera como un elemento representativo de la región y llevarlo al diseño de su marca. La idea fue que la identidad visual no representara únicamente un paisaje, sino que también transmitiera parte de su historia, su cultura y sus recursos naturales. De esta manera, la madera funciona como una referencia visual que conecta el pasado de los pueblos originarios con la identidad actual de la Patagonia.',
+    'La región asignada fue la Patagonia argentina. Se tomó la cultura de sus pueblos originarios y su relación con los recursos naturales, en especial la madera: con ella fabricaban herramientas, recipientes y objetos de la vida cotidiana, y formaba parte de sus costumbres y su expresión cultural.',
+    'La marca recupera ese valor: la madera funciona como una referencia visual que conecta el pasado de los pueblos originarios con la identidad actual de la Patagonia.',
   ],
 }
 
@@ -19,9 +17,7 @@ export const arboles = {
   bajada: 'Exploración',
   foto: { src: 'bosque.webp', w: 735, h: 865, alt: 'Bosque de lengas visto desde abajo, con hojas amarillas' },
   texto: [
-    'La Patagonia argentina cuenta con una gran variedad de árboles nativos que forman parte de sus bosques y de su identidad natural. Cada especie tiene características propias y ofrece distintos tipos de madera, que históricamente se aprovecharon para la construcción, la fabricación de herramientas, los muebles y las artesanías.',
-    'Entre los árboles más representativos se encuentra el alerce patagónico, conocido también como lahuán, cuya madera es liviana, resistente y muy duradera. El pehuén o araucaria se destaca por sus semillas, los piñones, que son un alimento ancestral para el pueblo mapuche, aunque su madera también tuvo diversos usos. El ciprés de la cordillera posee una madera aromática y resistente, utilizada tradicionalmente en construcciones y carpintería.',
-    'La lenga es una madera semidura, de tonos rosados y marrones, fácil de trabajar y muy utilizada en muebles, pisos y revestimientos. El coihue, en cambio, tiene una madera más pesada y compacta, adecuada para distintos trabajos de construcción. El roble pellín se caracteriza por su gran dureza y resistencia, mientras que el arrayán posee una madera densa y dura, empleada tradicionalmente en herramientas y trabajos artesanales.',
+    'La Patagonia tiene una gran variedad de árboles nativos, y cada uno ofrece una madera distinta: el alerce es liviano y duradero, el ciprés aromático, la lenga fácil de trabajar, el coihue pesado y el roble pellín muy resistente. Del pehuén, además, salen los piñones, un alimento ancestral del pueblo mapuche.',
   ],
   // en el orden de la página 6 del PDF, de izquierda a derecha (w/h de cada recorte)
   especies: [
@@ -39,9 +35,8 @@ export const lugar = {
   bajada: 'Lugar destacado',
   foto: { src: 'bosque-tallado.webp', w: 366, h: 451, alt: 'Rostro tallado en un tronco caído del Bosque Tallado' },
   texto: [
-    'El Bosque Tallado, ubicado en el cerro Piltriquitrón, cerca de El Bolsón, Río Negro, es un museo de esculturas al aire libre que nació después de los incendios forestales que afectaron un bosque de lengas en 1982. En 1998, artistas impulsaron la idea de transformar los troncos quemados en obras de arte, dándoles una nueva vida.',
-    'El lugar cuenta con alrededor de 60 esculturas realizadas principalmente sobre troncos de lenga secos o afectados por el fuego. Los artistas utilizaron herramientas como motosierras, gubias y formones para crear figuras humanas, seres fantásticos y formas abstractas.',
-    'Su importancia está en la unión entre arte, naturaleza y cultura, ya que representa la posibilidad de transformar la destrucción en algo valioso y destaca la madera como un material que permite expresar la identidad de la Patagonia.',
+    'Museo de esculturas al aire libre en el cerro Piltriquitrón, cerca de El Bolsón. Nació después del incendio de 1982: en 1998, artistas impulsaron la idea de transformar los troncos quemados de lenga en obras, y hoy son unas 60 esculturas.',
+    'Muestra cómo la madera puede convertir la destrucción en algo valioso y expresar la identidad de la Patagonia.',
   ],
 }
 

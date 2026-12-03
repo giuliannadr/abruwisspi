@@ -3172,7 +3172,6 @@ html::-webkit-scrollbar {
   max-width: 900px;
   margin-inline: auto;
 }
-.estudio__papeleria + figcaption,
 .estudio__aplic + .estudio__pie {
   max-width: 900px;
   margin-inline: auto;
@@ -3195,36 +3194,35 @@ html::-webkit-scrollbar {
   font-size: 12px;
   text-transform: uppercase;
 }
+/* papelería: hoja a la izquierda; sobre (frente y dorso) a la derecha; tarjetas abajo, todo derecho */
 .estudio__papeleria {
-  position: relative;
-  max-width: 1000px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 4vw, 64px) clamp(24px, 4vw, 64px);
+  align-items: start;
+  max-width: 1100px;
   margin-inline: auto;
-  aspect-ratio: 16 / 10;
-  background: #d9c6ae;
-  overflow: hidden;
+}
+.estudio__tarjeta {
+  grid-column: 1 / -1;
+}
+.estudio__par {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 32px);
+}
+.estudio__par--col {
+  grid-template-columns: 1fr;
 }
 .estudio__pieza {
-  position: absolute;
+  display: block;
+  width: 100%;
+  box-shadow: 0 14px 28px -20px rgba(33, 19, 5, 0.55);
+}
+.estudio__pieza img {
+  display: block;
+  width: 100%;
   height: auto;
-  box-shadow: 0 18px 30px -22px rgba(33, 19, 5, 0.6);
-}
-.estudio__pieza--hoja {
-  width: 50%;
-  left: 8%;
-  top: 7%;
-  rotate: -3deg;
-}
-.estudio__pieza--sobre {
-  width: 72%;
-  right: -6%;
-  top: 46%;
-  rotate: 2deg;
-}
-.estudio__pieza--tarjeta {
-  width: 38%;
-  left: 16%;
-  bottom: 6%;
-  rotate: 5deg;
 }
 @media (max-width: 860px) {
   .estudio__parte {
@@ -3283,7 +3281,10 @@ html::-webkit-scrollbar {
     width: min(56vw, 220px) !important;
   }
   .estudio__papeleria {
-    aspect-ratio: 4 / 5;
+    grid-template-columns: 1fr;
+  }
+  .estudio__hoja {
+    width: 78%;
   }
   .estudio__circulo {
     width: 26vw;
