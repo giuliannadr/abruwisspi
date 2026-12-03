@@ -2885,33 +2885,151 @@ html::-webkit-scrollbar {
   font-size: 12px;
   text-transform: uppercase;
 }
-/* la marca: sola y centrada */
-.estudio__marca {
+/* proceso (v4): cada tema es texto + su foto al costado, alternando lados */
+.estudio__tema {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 88px);
+  align-items: center;
+  padding-bottom: clamp(64px, 9vw, 120px);
+}
+.estudio__tema--inv .estudio__texto {
+  grid-column: 2;
+  grid-row: 1;
+}
+.estudio__tema--inv .estudio__tema-foto {
+  grid-column: 1;
+  grid-row: 1;
+}
+.estudio__texto {
+  max-width: 60ch;
+  color: var(--bordo);
+}
+.estudio__texto p {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.estudio__texto .estudio__bajada {
+  margin: 0 0 6px;
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.estudio__subtitulo {
+  margin: 0 0 22px;
+  font-weight: 900;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  line-height: 0.9;
+  font-size: clamp(36px, 4vw, 64px);
+  color: var(--cherry);
+}
+/* la foto nunca más grande que su tamaño real */
+.estudio__tema-foto {
+  justify-self: center;
+  width: min(100%, var(--fw));
+}
+.estudio__tema-foto .ampliable,
+.estudio__ref {
+  display: block;
+  width: 100%;
+}
+.estudio__tema-foto img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(70svh, 600px);
+  margin-inline: auto;
+}
+/* los seis árboles en fila, apoyados en la misma línea de suelo */
+.estudio__arboles {
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: clamp(8px, 2vw, 24px) 0 0;
+  padding: 0 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: clamp(8px, 2vw, 28px);
+}
+.estudio__arboles li {
+  flex: var(--ar) 1 0;
   display: grid;
   justify-items: center;
+  gap: 12px;
 }
-.estudio__marca .estudio__rotulo {
-  justify-self: start;
+.estudio__arboles img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: contain;
+  object-position: bottom;
 }
-.estudio__isotipo {
-  height: min(50svh, 440px);
+.estudio__arboles span {
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  text-align: center;
 }
-.estudio__logotipo {
-  width: min(340px, 64vw);
-  margin-top: 56px;
+/* referencias: tres fotos redondas como en el manual, con su texto abajo */
+.estudio__tema--ref {
+  grid-template-columns: 1fr;
 }
-/* construcción: tres pasos del mismo tamaño */
-.estudio__tres {
+.estudio__refs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 48px);
+  gap: clamp(20px, 4vw, 64px);
+}
+.estudio__refs li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 18px;
+  text-align: center;
+}
+.estudio__ref {
+  width: min(100%, 300px) !important;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.estudio__ref img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.estudio__refs p {
+  margin: 0;
+  max-width: 30ch;
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* bocetos: a mano a la izquierda, los tres digitales a la derecha */
+.estudio__tema--bocetos {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: end;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-bottom: 0;
 }
 .estudio__marco {
   display: grid;
   place-items: center;
+  /* es un botón: sin ancho propio quedaba en 0 (el signo es una máscara y no tiene tamaño) */
+  width: 100%;
   aspect-ratio: 4 / 5;
   padding: 28px;
   background: rgba(255, 255, 255, 0.55);
+}
+.estudio__marco--mano {
+  aspect-ratio: 5 / 4;
 }
 .estudio__marco img {
   max-width: 100%;
@@ -2919,8 +3037,105 @@ html::-webkit-scrollbar {
   width: auto;
   height: auto;
 }
+.estudio__digitales {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.estudio__digitales .estudio__marco {
+  padding: 16px;
+  aspect-ratio: 4 / 5;
+}
 .estudio__digital {
-  height: 72%;
+  width: 100%;
+}
+/* construcción: la grilla sola, grande y centrada */
+.estudio__construccion figure {
+  display: grid;
+  justify-items: center;
+}
+.estudio__grilla {
+  display: block;
+  width: min(100%, 520px);
+}
+.estudio__grilla img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* marca: el sistema principal grande, después la reducción y las variables */
+.estudio__marca {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px) clamp(28px, 5vw, 80px);
+  align-items: end;
+}
+.estudio__marca .estudio__rotulo {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+.estudio__principal {
+  grid-row: span 2;
+  display: grid;
+  justify-items: center;
+}
+.estudio__principal .ampliable {
+  display: block;
+}
+.estudio__vertical {
+  height: min(60svh, 520px);
+}
+.estudio__reduccion ul,
+.estudio__variables ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(16px, 3vw, 40px);
+}
+.estudio__reduccion li {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: calc(var(--w) * clamp(64px, 9vw, 130px));
+  font-size: 12px;
+  font-weight: 800;
+}
+.estudio__reduccion .signo {
+  width: 100%;
+}
+.estudio__reduccion span {
+  white-space: nowrap;
+}
+.estudio__variables ul {
+  align-items: center;
+}
+.estudio__var--v {
+  height: clamp(90px, 12vw, 150px);
+}
+.estudio__var--h {
+  height: clamp(50px, 6vw, 76px);
+}
+.estudio__var--a {
+  height: clamp(80px, 10vw, 120px);
+}
+/* normativa cromática: positivo y negativo, y la paleta debajo */
+.estudio__byn {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 48px);
+  max-width: 1000px;
+  margin: 0 auto clamp(56px, 7vw, 96px);
+}
+.estudio__fondo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border: 1.5px solid rgba(43, 3, 12, 0.15);
+}
+.estudio__fondo .signo {
+  height: 66%;
 }
 /* color: tres círculos */
 .estudio__paleta {
@@ -2954,16 +3169,37 @@ html::-webkit-scrollbar {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(20px, 3vw, 48px);
+  max-width: 900px;
+  margin-inline: auto;
 }
-.estudio__aplic > figure > img {
+.estudio__papeleria + figcaption,
+.estudio__aplic + .estudio__pie {
+  max-width: 900px;
+  margin-inline: auto;
+}
+.estudio__foto {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.estudio__foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+}
+.estudio__pie {
+  margin: 12px 0 0;
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
 }
 .estudio__papeleria {
   position: relative;
-  aspect-ratio: 4 / 5;
+  max-width: 1000px;
+  margin-inline: auto;
+  aspect-ratio: 16 / 10;
   background: #d9c6ae;
   overflow: hidden;
 }
@@ -2997,13 +3233,57 @@ html::-webkit-scrollbar {
   .estudio__rotulo {
     margin-bottom: 32px;
   }
-  .estudio__tres,
-  .estudio__aplic {
+  .estudio__tema,
+  .estudio__tema--bocetos,
+  .estudio__marca {
     grid-template-columns: 1fr;
     gap: 32px;
   }
-  .estudio__marco {
-    aspect-ratio: 4 / 3;
+  .estudio__byn {
+    gap: 12px;
+  }
+  .estudio__reduccion ul {
+    gap: 14px;
+  }
+  .estudio__reduccion li {
+    width: calc(var(--w) * 96px);
+    min-width: 52px;
+    font-size: 11px;
+  }
+  .estudio__reduccion .signo {
+    width: calc(var(--w) * 96px);
+  }
+  .estudio__tema--inv .estudio__texto,
+  .estudio__tema--inv .estudio__tema-foto {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .estudio__principal {
+    grid-row: auto;
+  }
+  .estudio__vertical {
+    height: min(44svh, 340px);
+  }
+  .estudio__arboles {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 28px;
+  }
+  .estudio__arboles li {
+    flex: 0 0 calc((100% - 2 * clamp(8px, 2vw, 28px)) / 3);
+  }
+  .estudio__arboles img {
+    max-height: 150px;
+  }
+  .estudio__refs {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .estudio__ref {
+    width: min(56vw, 220px) !important;
+  }
+  .estudio__papeleria {
+    aspect-ratio: 4 / 5;
   }
   .estudio__circulo {
     width: 26vw;
@@ -3060,35 +3340,6 @@ html::-webkit-scrollbar {
   }
   .catc__sig img {
     height: 96px;
-  }
-}
-
-/* Patagonia: el isotipo y el logotipo uno al lado del otro, no apilados */
-.estudio__marca {
-  grid-template-columns: auto auto;
-  justify-content: center;
-  align-items: center;
-  column-gap: clamp(48px, 8vw, 140px);
-}
-.estudio__marca .estudio__rotulo {
-  grid-column: 1 / -1;
-}
-.estudio__logotipo {
-  margin-top: 0;
-  width: min(420px, 34vw);
-}
-.estudio__isotipo {
-  height: min(44svh, 400px);
-}
-@media (max-width: 860px) {
-  .estudio__marca {
-    column-gap: 20px;
-  }
-  .estudio__isotipo {
-    height: 34vw;
-  }
-  .estudio__logotipo {
-    width: 48vw;
   }
 }
 
@@ -3339,9 +3590,6 @@ img {
 .estudio__aplic .estudio__foto img {
   aspect-ratio: 4 / 5;
   object-fit: cover;
-}
-.estudio__marca .ampliable {
-  justify-self: center;
 }
 .reel__boton video {
   aspect-ratio: 9 / 16;
