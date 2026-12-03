@@ -2926,6 +2926,18 @@ html::-webkit-scrollbar {
   max-width: 46ch;
   color: var(--bordo);
 }
+/* al bajar, el texto acompaña a la foto hasta su borde de abajo (pedido de Giuli, 2026-12-03).
+   La fila del bloque mide lo que la foto, así que el texto se suelta justo donde termina. */
+@media (min-width: 861px) {
+  .estudio__tema-cuerpo {
+    align-items: stretch;
+  }
+  .estudio__tema-cuerpo > .estudio__texto {
+    align-self: start;
+    position: sticky;
+    top: 96px;
+  }
+}
 .estudio__texto p {
   margin: 0 0 12px;
   font-size: 14px;
