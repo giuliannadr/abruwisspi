@@ -226,13 +226,13 @@ export default function Marca() {
         <p className="estudio__pie" data-reveal>Maqueta de la marca en volumen</p>
       </Parte>
 
-      {/* papelería (v6): cada pieza separada y derecha, en el orden del manual. El sobre y la tarjeta
-          se dan vuelta al tocarlos para ver el dorso (pedido de Giuli, como las cartas). */}
+      {/* papelería (v6): cada pieza separada y derecha, en el orden del manual. La hoja, el sobre y la
+          tarjeta se dan vuelta al tocarlos para ver el dorso (pedido de Giuli, como las cartas). */}
       <Parte nombre="Papelería">
         <div className="estudio__papeleria">
           <figure className="estudio__hoja" data-reveal>
-            <Foto f={{ src: 'hoja.webp', w: 1400, h: 1980, alt: 'Hoja de documento de Patagonia' }} className="estudio__pieza" />
-            <figcaption>Hoja de documento</figcaption>
+            <Girable nombre="Hoja de documento" frente="hoja.webp" dorso="hoja-b.webp" w={1400} h={1980} />
+            <figcaption>Hoja de documento <span>· tocala para ver el dorso</span></figcaption>
           </figure>
           <div className="estudio__giran">
             <figure data-reveal style={{ '--i': 1 }}>
