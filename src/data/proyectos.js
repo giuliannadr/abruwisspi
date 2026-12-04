@@ -39,6 +39,9 @@ export const proyectos = [
       { src: 'morfologia-1', w: 1273, h: 1800, alt: 'Módulo de alas negras sobre blanco' },
       { src: 'morfologia-2', w: 1273, h: 1800, alt: 'Trama en espiral hecha con el módulo de alas' },
       { src: 'morfologia-3', w: 1273, h: 1800, alt: 'Alas que se desprenden de una trama densa' },
+      { src: 'alas-espiral', w: 1273, h: 1800, alt: 'El módulo de alas siguiendo una espiral áurea' },
+      { src: 'alas-trama', w: 1273, h: 1800, alt: 'Espiral de alas que crecen hacia afuera' },
+      { src: 'alas-grilla', w: 1273, h: 1800, alt: 'El módulo de alas repetido sobre una grilla' },
     ],
     detalle: { src: 'morfologia-2', pos: '50% 50%' },
   },
@@ -159,6 +162,45 @@ export const proyectos = [
     ],
     detalle: { src: 'tarot-mago', pos: '50% 40%' },
   },
+  // 2026-12-03: material nuevo de Abril (textos suyos, en notas-textos-abril-2026-12-03.md)
+  {
+    id: 'hacheros',
+    titulo: 'Concurso de Hacheros',
+    disciplina: 'Afiche promocional y retórica visual',
+    tinta: '#EDE5D9',
+    fondo: '#211305',
+    texto: 'El trabajo consiste en diseñar un afiche promocional para el Concurso de Hacheros y Hacheras de Bariloche, una actividad tradicional de la región patagónica, incorporando la identidad visual de la marca desarrollada previamente. La propuesta utiliza la retórica visual mediante la representación de un reloj tallado en un tronco, cuyas manecillas y marcas horarias están realizadas con hachazos. Este recurso simboliza el tiempo y se relaciona directamente con la dinámica del concurso, donde los participantes compiten por cortar el tronco en el menor tiempo posible. De esta manera, la imagen comunica visualmente la velocidad, la destreza y la precisión propias del oficio.',
+    piezas: [
+      { src: 'hacheros', w: 900, h: 1800, alt: 'Afiche del Concurso de Hacheros y Hacheras de Bariloche: un reloj tallado a hachazos en un tronco' },
+    ],
+    detalle: { src: 'hacheros', pos: '50% 60%' },
+  },
+  {
+    id: 'pampa-flat',
+    titulo: 'La Pampa',
+    disciplina: 'Mapa ilustrado de flora, fauna y paisaje',
+    tinta: '#D9A21B',
+    fondo: '#FDF8EC',
+    texto: 'Desarrollo de un mapa ilustrado de la provincia de La Pampa, a partir de la síntesis de su silueta geográfica y la representación de sus principales ambientes naturales. Mediante un estilo de ilustración flat, se destacan elementos característicos del relieve, la flora y la fauna autóctona. La propuesta incorpora un sistema de referencias visuales que permite identificar y reconocer cada especie y paisaje representado, integrando ilustración e información en una misma pieza gráfica.',
+    piezas: [
+      { src: 'pampa-a1', w: 1012, h: 1800, alt: 'Mapa ilustrado flat de La Pampa con salinas, caldenes, vizcacha y venado de las pampas' },
+      { src: 'pampa-a2', w: 1012, h: 1800, alt: 'Referencias del mapa flat: relieve, flora, fauna y paleta cromática' },
+    ],
+    detalle: { src: 'pampa-a1', pos: '50% 40%' },
+  },
+  {
+    id: 'pampa-lineal',
+    titulo: 'La Pampa lineal',
+    disciplina: 'Mapa ilustrado lineal',
+    tinta: '#1D1D1D',
+    fondo: '#FFFFFF',
+    texto: 'Desarrollo de un mapa ilustrado de la provincia de La Pampa, a partir de la síntesis de su silueta geográfica y la representación de sus principales ambientes naturales. Mediante una ilustración de estilo lineal, se representan los elementos característicos del relieve, la flora y la fauna autóctona a través de trazos y contornos. La propuesta incorpora un sistema de referencias visuales que permite identificar y reconocer cada especie y paisaje representado, integrando ilustración e información en una composición clara y reconocible.',
+    piezas: [
+      { src: 'pampa-b1', w: 1800, h: 1800, alt: 'Mapa ilustrado lineal de La Pampa en blanco y negro, con sus referencias' },
+      { src: 'pampa-b2', w: 1800, h: 1800, alt: 'Referencias del mapa lineal: relieve, flora, fauna y paleta en grises' },
+    ],
+    detalle: { src: 'pampa-b1', pos: '50% 45%' },
+  },
 ]
 
 // Los que se muestran grandes, con el título partido al medio.
@@ -195,4 +237,7 @@ export const fichas = {
   tinta90: { para: '', hice: '', herramientas: '', anio: '' },
   pink: { para: '', hice: '', herramientas: '', anio: '' },
   tarot: { para: '', hice: '', herramientas: '', anio: '' },
+  hacheros: { para: '', hice: '', herramientas: '', anio: '' },
+  'pampa-flat': { para: '', hice: '', herramientas: '', anio: '' },
+  'pampa-lineal': { para: '', hice: '', herramientas: '', anio: '' },
 }

@@ -9,7 +9,7 @@ export const categorias = [
   {
     id: 'afiches',
     nombre: 'Afiches',
-    proyectos: ['gatsby', 'dictador', 'avira', 'winx'],
+    proyectos: ['gatsby', 'dictador', 'hacheros', 'avira', 'winx'],
     capas: [
       ['avira', 40, 1273 / 1800, { x: -30, y: 4, r: -9 }, { x: -78, y: 2, r: -14 }],
       ['dictador', 40, 1273 / 1800, { x: 0, y: -2, r: 3 }, { x: 0, y: -8, r: 0 }],
@@ -74,6 +74,17 @@ export const categorias = [
       ['morfologia-2', 38, 1273 / 1800, { x: 0, y: -2, r: 1 }, { x: 0, y: -8, r: 0 }],
     ],
     portada: { src: 'morfologia-2', w: 1273, h: 1800 },
+  },
+  {
+    id: 'ilustracion',
+    nombre: 'Ilustración',
+    proyectos: ['pampa-flat', 'pampa-lineal'],
+    capas: [
+      ['pampa-b1', 46, 1, { x: 26, y: 8, r: 6 }, { x: 70, y: 6, r: 10 }],
+      ['pampa-a2', 34, 1012 / 1800, { x: -34, y: 2, r: -7 }, { x: -86, y: 0, r: -11 }],
+      ['pampa-a1', 36, 1012 / 1800, { x: 0, y: -4, r: 1 }, { x: 0, y: -10, r: 0 }],
+    ],
+    portada: { src: 'pampa-a1', w: 1012, h: 1800 },
   },
   {
     id: 'fotografia',
