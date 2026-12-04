@@ -46,7 +46,7 @@ export default function Nav({ pagina, inicio }) {
   return (
     <header className="nav" data-on={on && !escondido} data-oscuro={oscuro}>
       {/* a la izquierda, dónde estás; al centro el nombre, que siempre vuelve al inicio */}
-      <span className="nav__donde">{pagina ? catPorId[pagina].nombre : 'Diseño gráfico'}</span>
+      <span className="nav__donde">{pagina ? catPorId[pagina].nombre : 'Diseño de comunicación visual'}</span>
       <a className="nav__marca nav__marca--centro" href="/" onClick={ir('#inicio')}>Abril Wisspi</a>
       <nav className="nav__links" aria-label="Secciones">
         <a href="/" onClick={ir('#categorias')}>Proyectos</a>

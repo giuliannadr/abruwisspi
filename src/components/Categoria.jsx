@@ -5,6 +5,7 @@ import Disco from './Disco'
 import Mazo from './Mazo'
 import Fotos from './Fotos'
 import Marca from './Marca'
+import Ux from './Ux'
 
 // Página de una categoría (/c/<id>): cabeza con el nombre y sus proyectos (la pieza tocada en el inicio
 // viaja al primer proyecto), los proyectos y, al final, la categoría siguiente.
@@ -65,6 +66,7 @@ export default function Categoria({ cat, abrir, ir, inicio }) {
       )}
       {cat.especial === 'fotos' && <Fotos sinCabeza />}
       {cat.especial === 'marca' && <Marca />}
+      {cat.especial === 'ux' && <Ux />}
       {!cat.especial &&
         cat.proyectos.map((id, k) => (
           <Pliego key={id} p={porId[id]} k={k} abrir={abrir} arriba={temas[k % temas.length].fondo} />

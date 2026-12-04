@@ -3736,3 +3736,151 @@ img {
     padding-inline: var(--m);
   }
 }
+
+/* ---------- Diseño UX/UI: Vinnovis como caso (2026-12-03) ---------- */
+/* mismo estudio que Patagonia; las láminas del deck son bordó oscuro y se apoyan sobre el papel claro */
+.ux__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+.ux__intro .estudio__texto {
+  max-width: 52ch;
+}
+.ux__ficha {
+  margin: 0;
+  display: grid;
+  gap: 18px;
+}
+.ux__ficha div {
+  padding-top: 10px;
+  border-top: 1px solid currentColor;
+}
+.ux__ficha dt {
+  margin: 0 0 4px;
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.ux__ficha dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.ux__ficha a {
+  color: var(--cherry);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 160ms var(--ease-out, ease-out);
+}
+.ux__ficha a:hover {
+  color: var(--bordo);
+}
+.ux__bajada {
+  max-width: 60ch;
+  margin: 0 auto 40px;
+  font-weight: 600;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.4;
+  text-align: center;
+}
+.ux__citas {
+  list-style: none;
+  margin: 0 auto clamp(40px, 5vw, 64px);
+  padding: 0;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 40px);
+}
+.ux__citas q {
+  display: block;
+  font-weight: 900;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  line-height: 0.95;
+  font-size: clamp(24px, 2.4vw, 36px);
+  color: var(--cherry);
+  quotes: '“' '”';
+}
+.ux__laminas {
+  display: grid;
+  gap: clamp(24px, 3vw, 40px);
+  max-width: 1000px;
+  margin-inline: auto;
+}
+.ux__lamina {
+  margin: 0;
+}
+.ux__lamina .ampliable {
+  display: block;
+  width: 100%;
+}
+.ux__lamina img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+/* las pantallas: nunca más anchas que la captura (431 px) */
+.ux__pantallas {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1200px;
+  --g: clamp(16px, 2.4vw, 36px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* la fila de abajo, con tres, queda centrada */
+  gap: clamp(20px, 3vw, 44px) var(--g);
+}
+.ux__pantallas li {
+  flex: 0 1 calc((100% - 3 * var(--g)) / 4);
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+.ux__pantallas .ampliable {
+  display: block;
+  width: min(100%, 431px);
+}
+.ux__pantallas img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+  box-shadow: 0 18px 34px -24px rgba(43, 3, 12, 0.6);
+}
+.ux__pantallas span {
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+@media (max-width: 860px) {
+  .ux__intro,
+  .ux__citas {
+    grid-template-columns: 1fr;
+  }
+  .ux__bajada {
+    text-align: left;
+  }
+  .ux__pantallas li {
+    flex-basis: calc((100% - var(--g)) / 2);
+  }
+  .ux__pantallas img {
+    border-radius: 14px;
+  }
+}
+
+/* Sobre mí: el nombre completo (el de su CV y LinkedIn), para quien la busque */
+.sobre__nombre {
+  margin: -0.4em 0 1.2em;
+  font-weight: 800;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--cherry);
+}

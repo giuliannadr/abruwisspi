@@ -1,4 +1,4 @@
-// Las categorías del sitio (2026-11-23): el inicio muestra estas filas y cada una tiene su página
+// Las categorías del sitio (2026-11-23; orden y UX/UI 2026-12-03: primero los casos completos, Morfología dentro de Ilustración): el inicio muestra estas filas y cada una tiene su página
 // (/c/<id>). `proyectos` son ids de proyectos.js; `especial` usa una sección propia en vez de la lista
 // común (música: el disco; cartas: El Principito y el tarot; fotografía: las series y los reels).
 // `portada`: la pieza que la representa (viaja a la página de la categoría).
@@ -6,6 +6,32 @@
 //   proporción ancho/alto, quieto {x, y, r}, abierto {x, y, r}] (x/y en % del ancho de la propia capa).
 //   'vinilo' es el disco negro (no es una imagen).
 export const categorias = [
+  {
+    id: 'marca',
+    nombre: 'Marca y papelería',
+    especial: 'marca',
+    nombres: ['Patagonia'],
+    proyectos: [],
+    capas: [
+      ['patagonia/hoja', 30, 1400 / 1980, { x: -36, y: 0, r: -5 }, { x: -82, y: -2, r: -9 }],
+      ['patagonia/sobre-frente', 58, 2, { x: 16, y: -30, r: 3 }, { x: 26, y: -62, r: 5 }],
+      ['patagonia/tarjeta-frente', 30, 1339 / 867, { x: 40, y: 58, r: -6 }, { x: 86, y: 92, r: -10 }],
+    ],
+    portada: { src: 'patagonia/hoja', w: 1400, h: 1980 },
+  },
+  {
+    id: 'ux',
+    nombre: 'Diseño UX/UI',
+    especial: 'ux',
+    nombres: ['Vinnovis, app de vinos'],
+    proyectos: [],
+    capas: [
+      ['vinnovis/vino', 26, 431 / 930, { x: -40, y: 4, r: -7 }, { x: -98, y: 2, r: -11 }],
+      ['vinnovis/perfil', 26, 431 / 930, { x: 40, y: 4, r: 7 }, { x: 98, y: 2, r: 11 }],
+      ['vinnovis/inicio', 28, 431 / 930, { x: 0, y: -2, r: 0 }, { x: 0, y: -8, r: 0 }],
+    ],
+    portada: { src: 'vinnovis/inicio', w: 431, h: 930 },
+  },
   {
     id: 'afiches',
     nombre: 'Afiches',
@@ -29,15 +55,15 @@ export const categorias = [
     portada: { src: 'atalaya-frente', w: 1376, h: 2000 },
   },
   {
-    id: 'musica',
-    nombre: 'Música',
-    especial: 'disco',
-    proyectos: ['trago', 'tinta90'],
+    id: 'ilustracion',
+    nombre: 'Ilustración',
+    proyectos: ['pampa-flat', 'pampa-lineal', 'morfologia'],
     capas: [
-      ['vinilo', 52, 1, { x: 14, y: 0, r: 0 }, { x: 52, y: 0, r: 140 }],
-      ['tinta90', 52, 1, { x: -14, y: 0, r: -3 }, { x: -24, y: 0, r: -5 }],
+      ['pampa-b1', 46, 1, { x: 26, y: 8, r: 6 }, { x: 70, y: 6, r: 10 }],
+      ['pampa-a2', 34, 1012 / 1800, { x: -34, y: 2, r: -7 }, { x: -86, y: 0, r: -11 }],
+      ['pampa-a1', 36, 1012 / 1800, { x: 0, y: -4, r: 1 }, { x: 0, y: -10, r: 0 }],
     ],
-    portada: { src: 'tinta90', w: 1080, h: 1080 },
+    portada: { src: 'pampa-a1', w: 1012, h: 1800 },
   },
   {
     id: 'cartas',
@@ -52,39 +78,15 @@ export const categorias = [
     portada: { src: 'tarot-mago', w: 945, h: 1417 },
   },
   {
-    id: 'marca',
-    nombre: 'Marca y papelería',
-    especial: 'marca',
-    nombres: ['Patagonia'],
-    proyectos: [],
+    id: 'musica',
+    nombre: 'Música',
+    especial: 'disco',
+    proyectos: ['trago', 'tinta90'],
     capas: [
-      ['patagonia/hoja', 30, 1400 / 1980, { x: -36, y: 0, r: -5 }, { x: -82, y: -2, r: -9 }],
-      ['patagonia/sobre-frente', 58, 2, { x: 16, y: -30, r: 3 }, { x: 26, y: -62, r: 5 }],
-      ['patagonia/tarjeta-frente', 30, 1339 / 867, { x: 40, y: 58, r: -6 }, { x: 86, y: 92, r: -10 }],
+      ['vinilo', 52, 1, { x: 14, y: 0, r: 0 }, { x: 52, y: 0, r: 140 }],
+      ['tinta90', 52, 1, { x: -14, y: 0, r: -3 }, { x: -24, y: 0, r: -5 }],
     ],
-    portada: { src: 'patagonia/hoja', w: 1400, h: 1980 },
-  },
-  {
-    id: 'morfologia',
-    nombre: 'Morfología',
-    proyectos: ['morfologia'],
-    capas: [
-      ['morfologia-1', 38, 1273 / 1800, { x: -26, y: 4, r: -8 }, { x: -74, y: 2, r: -12 }],
-      ['morfologia-3', 38, 1273 / 1800, { x: 26, y: 4, r: 8 }, { x: 74, y: 2, r: 12 }],
-      ['morfologia-2', 38, 1273 / 1800, { x: 0, y: -2, r: 1 }, { x: 0, y: -8, r: 0 }],
-    ],
-    portada: { src: 'morfologia-2', w: 1273, h: 1800 },
-  },
-  {
-    id: 'ilustracion',
-    nombre: 'Ilustración',
-    proyectos: ['pampa-flat', 'pampa-lineal'],
-    capas: [
-      ['pampa-b1', 46, 1, { x: 26, y: 8, r: 6 }, { x: 70, y: 6, r: 10 }],
-      ['pampa-a2', 34, 1012 / 1800, { x: -34, y: 2, r: -7 }, { x: -86, y: 0, r: -11 }],
-      ['pampa-a1', 36, 1012 / 1800, { x: 0, y: -4, r: 1 }, { x: 0, y: -10, r: 0 }],
-    ],
-    portada: { src: 'pampa-a1', w: 1012, h: 1800 },
+    portada: { src: 'tinta90', w: 1080, h: 1080 },
   },
   {
     id: 'fotografia',

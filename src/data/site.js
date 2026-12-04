@@ -4,6 +4,9 @@
 export const site = {
   nombre: 'Abril',
   apellido: 'Wisspi',
+  nombreCompleto: 'Abril Wissinger Spinassi', // el de su CV y LinkedIn
+  ciudad: 'Buenos Aires',
+  herramientas: 'Illustrator, Photoshop, Figma y Canva', // las de su CV
   rol: 'Diseño de comunicación visual',
   disciplinas: ['Diseño de comunicación visual', 'Diseño UX/UI'], // abajo en la portada
   frase: 'Diseño afiches, packaging, discos y piezas para redes. También saco las fotos.',

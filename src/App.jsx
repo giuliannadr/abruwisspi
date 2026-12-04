@@ -20,8 +20,12 @@ import { startLenis, getLenis, observeReveals, transicion, derivas } from './lib
 // Los links viejos con hash (#/c/<id>) se pasan a la ruta nueva al cargar.
 if (location.hash.startsWith('#/')) history.replaceState(null, '', location.hash.slice(1) || '/')
 
+// categorías que cambiaron de nombre: el link viejo sigue andando
+const alias = { morfologia: 'ilustracion' }
+
 const leer = () => {
-  const c = location.pathname.match(/^\/c\/([\w-]+)/)
+  const m = location.pathname.match(/^\/c\/([\w-]+)/)
+  const c = m && [m[0], alias[m[1]] ?? m[1]]
   const p = location.pathname.match(/^\/p\/([\w-]+)/)
   return {
     pagina: c && catPorId[c[1]] ? c[1] : null,
@@ -64,7 +68,7 @@ export default function App() {
       ? `${porId[abierto].titulo} · Abril Wisspi`
       : cat
         ? `${cat.nombre} · Abril Wisspi`
-        : 'Abril Wisspi · Diseño gráfico'
+        : 'Abril Wisspi · Diseño de comunicación visual y UX/UI'
   }, [abierto, pagina])
 
   useEffect(() => {

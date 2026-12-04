@@ -65,8 +65,8 @@ export default function Cierre() {
           ))}
         </ul>
         <div className="cierre__legal">
-          <span>{site.nombre} {site.apellido}, {anio}</span>
-          <span>Diseño gráfico y fotografía</span>
+          <span>{site.nombreCompleto}, {anio}</span>
+          <span>Diseño de comunicación visual y UX/UI</span>
         </div>
       </div>
       <div className="cierre__abril" aria-hidden="true" data-entra="sube">
