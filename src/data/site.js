@@ -1,5 +1,5 @@
 // Configuración del sitio en un solo lugar.
-// Mail y LinkedIn: los del CV de Abril (2026-12-03). Instagram, Behance y CV en PDF: pendientes.
+// Mail y LinkedIn: los del CV de Abril (2026-12-03). Instagram: pendiente. Behance no va (pedido de Giuli).
 // Los links vacíos ('') no se muestran en la página.
 export const site = {
   nombre: 'Abril',
@@ -13,8 +13,7 @@ export const site = {
   mail: 'abrilwisspi@gmail.com',
   linkedin: 'https://www.linkedin.com/in/abrilwissinger',
   instagram: '',
-  behance: '',
-  cv: '',
+  cv: '/Abril_Wissinger_Spinassi_CV.pdf', // el CV de Abril (Descargas, 2026-12-03)
 }
 
 export const img = (name, size = '') => `/img/${name}${size ? `-${size}` : ''}.webp`

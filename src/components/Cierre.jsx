@@ -43,7 +43,6 @@ export default function Cierre() {
     { nombre: 'Mail', href: site.mail && `mailto:${site.mail}` },
     { nombre: 'LinkedIn', href: site.linkedin },
     { nombre: 'Instagram', href: site.instagram },
-    { nombre: 'Behance', href: site.behance },
     { nombre: 'CV en PDF', href: site.cv },
   ].filter((l) => l.href) // un link sin dirección no se muestra
 
@@ -57,7 +56,7 @@ export default function Cierre() {
         <ul className="cierre__links">
           {links.map((l, i) => (
             <li key={l.nombre} data-reveal style={{ '--i': i + 2 }}>
-              <a href={l.href} target={l.href?.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
+              <a href={l.href} target={l.href?.startsWith('http') || l.href?.endsWith('.pdf') ? '_blank' : undefined} rel="noreferrer">
                 <span>{l.nombre}</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" strokeWidth="2.4" /></svg>
               </a>

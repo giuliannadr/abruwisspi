@@ -2,7 +2,7 @@
 // en el orden del proceso: el problema, la investigación, la estructura, la interfaz y la voz.
 // Las láminas salen del deck de Abril y las pantallas del archivo de UI; todo se puede ver en grande.
 import { Ampliable } from './Ampliar'
-import { figma, intro, ficha, citas, investigacion, estructura, pantallas, voz } from '../data/vinnovis'
+import { figmas, intro, ficha, citas, investigacion, estructura, pantallas, voz } from '../data/vinnovis'
 
 const V = (n) => `/img/vinnovis/${n}`
 const chica = (n) => V(n.replace('.webp', '-sm.webp'))
@@ -41,8 +41,14 @@ export default function Ux() {
               <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
             ))}
             <div>
-              <dt>Presentación</dt>
-              <dd><a href={figma} target="_blank" rel="noreferrer">Ver el deck en Figma</a></dd>
+              <dt>En Figma</dt>
+              <dd>
+                <ul className="ux__figmas">
+                  {figmas.map((f) => (
+                    <li key={f.href}><a href={f.href} target="_blank" rel="noreferrer">{f.nombre}</a></li>
+                  ))}
+                </ul>
+              </dd>
             </div>
           </dl>
         </div>
