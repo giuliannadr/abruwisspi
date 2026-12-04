@@ -3737,30 +3737,47 @@ img {
   }
 }
 
-/* ---------- Diseño UX/UI: Vinnovis como caso (2026-12-03) ---------- */
-/* mismo estudio que Patagonia; las láminas del deck son bordó oscuro y se apoyan sobre el papel claro */
-.ux__intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 80px);
-  align-items: start;
-  max-width: 1100px;
-  margin-inline: auto;
+/* Sobre mí: el nombre completo (el de su CV y LinkedIn), para quien la busque */
+.sobre__nombre {
+  margin: -0.4em 0 1.2em;
+  font-weight: 800;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--cherry);
 }
-.ux__intro .estudio__texto {
-  max-width: 52ch;
+
+/* ---------- Diseño UX/UI: Vinnovis (v2, 2026-12-03, "celu fijo") ---------- */
+/* a la izquierda, las etapas diseñadas en la web; a la derecha, el celu fijo que cambia de pantalla */
+.ux__cabeza {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: end;
+  padding: 72px 0 clamp(48px, 6vw, 80px);
+  border-bottom: 2px solid currentColor;
+}
+.ux__intro {
+  max-width: 34ch;
+  margin: 18px 0 0;
+  font-weight: 600;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.35;
 }
 .ux__ficha {
   margin: 0;
   display: grid;
-  gap: 18px;
+  gap: 14px;
 }
 .ux__ficha div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
   padding-top: 10px;
   border-top: 1px solid currentColor;
 }
-.ux__ficha dt {
-  margin: 0 0 4px;
+.ux__ficha dt,
+.ux__rotulo {
+  margin: 0;
   font-weight: 800;
   font-size: 12px;
   text-transform: uppercase;
@@ -3770,124 +3787,366 @@ img {
   font-size: 15px;
   line-height: 1.45;
 }
-.ux__ficha a {
+.ux__figmas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.ux__figmas a {
   color: var(--cherry);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
-  transition: color 160ms var(--ease-out, ease-out);
+  transition: color 160ms var(--ease-out);
 }
-.ux__ficha a:hover {
+.ux__figmas a:hover {
   color: var(--bordo);
 }
-.ux__bajada {
-  max-width: 60ch;
-  margin: 0 auto 40px;
-  font-weight: 600;
-  font-size: clamp(17px, 1.5vw, 20px);
-  line-height: 1.4;
-  text-align: center;
-}
-.ux__citas {
-  list-style: none;
-  margin: 0 auto clamp(40px, 5vw, 64px);
-  padding: 0;
-  max-width: 1100px;
+
+.ux__caso {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 3vw, 40px);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(40px, 6vw, 112px);
+  max-width: 1180px;
+  margin-inline: auto;
 }
-.ux__citas q {
-  display: block;
+.ux__etapa {
+  padding: clamp(72px, 10vw, 128px) 0;
+  min-height: 70svh;
+}
+.ux__etapa + .ux__etapa {
+  border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+.ux__h {
+  margin: 10px 0 32px;
   font-weight: 900;
   font-stretch: 62%;
   text-transform: uppercase;
-  line-height: 0.95;
-  font-size: clamp(24px, 2.4vw, 36px);
+  line-height: 0.9;
+  font-size: clamp(44px, 5.4vw, 84px);
   color: var(--cherry);
-  quotes: '“' '”';
 }
-.ux__laminas {
+.ux__etapa h4 {
+  margin: 0 0 10px;
+  font-weight: 800;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+.ux__en-celu {
+  display: none;
+}
+
+/* el celu fijo */
+.ux__celu {
+  position: sticky;
+  top: calc(50svh - min(36svh, 330px));
+  align-self: start;
+  margin-top: clamp(72px, 10vw, 128px);
   display: grid;
-  gap: clamp(24px, 3vw, 40px);
-  max-width: 1000px;
-  margin-inline: auto;
-}
-.ux__lamina {
-  margin: 0;
-}
-.ux__lamina .ampliable {
-  display: block;
-  width: 100%;
-}
-.ux__lamina img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 6px;
-}
-/* las pantallas: nunca más anchas que la captura (431 px) */
-.ux__pantallas {
-  list-style: none;
-  margin: 0 auto;
-  padding: 0;
-  max-width: 1200px;
-  --g: clamp(16px, 2.4vw, 36px);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center; /* la fila de abajo, con tres, queda centrada */
-  gap: clamp(20px, 3vw, 44px) var(--g);
-}
-.ux__pantallas li {
-  flex: 0 1 calc((100% - 3 * var(--g)) / 4);
-  display: grid;
-  gap: 12px;
+  gap: 14px;
   justify-items: center;
 }
-.ux__pantallas .ampliable {
-  display: block;
-  width: min(100%, 431px);
+.ux__marco {
+  position: relative;
+  height: min(72svh, 660px);
+  aspect-ratio: 431 / 930;
+  border-radius: 30px;
+  overflow: hidden;
+  background: var(--bordo);
+  box-shadow: 0 0 0 8px var(--bordo), 0 30px 50px -30px rgba(43, 3, 12, 0.7);
 }
-.ux__pantallas img {
-  display: block;
+.ux__marco img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  border-radius: 22px;
-  box-shadow: 0 18px 34px -24px rgba(43, 3, 12, 0.6);
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 320ms var(--ease-out), transform 420ms var(--ease-out);
 }
-.ux__pantallas span {
+.ux__marco img.activa {
+  opacity: 1;
+  transform: none;
+}
+.ux__celu-nombre {
+  margin: 8px 0 0;
   font-weight: 800;
   font-size: 12px;
   text-transform: uppercase;
 }
-@media (max-width: 860px) {
-  .ux__intro,
-  .ux__citas {
-    grid-template-columns: 1fr;
-  }
-  .ux__bajada {
-    text-align: left;
-  }
-  .ux__pantallas li {
-    flex-basis: calc((100% - var(--g)) / 2);
-  }
-  .ux__pantallas img {
-    border-radius: 14px;
-  }
+
+/* el problema */
+.ux__citas {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: grid;
+  gap: 22px;
+}
+.ux__citas q {
+  display: block;
+  max-width: 24ch;
+  font-weight: 700;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.15;
+  quotes: '“' '”';
+}
+.ux__citas li:nth-child(2) q {
+  margin-left: auto;
+  text-align: right;
+}
+.ux__nota {
+  max-width: 44ch;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
-/* Sobre mí: el nombre completo (el de su CV y LinkedIn), para quien la busque */
-.sobre__nombre {
-  margin: -0.4em 0 1.2em;
-  font-weight: 800;
-  font-size: 14px;
-  text-transform: uppercase;
-  color: var(--cherry);
+/* persona */
+.ux__persona {
+  margin-bottom: 32px;
+  padding: 22px 24px;
+  background: var(--bordo);
+  color: var(--claro, #fdeef1);
+  border-radius: 4px;
 }
-.ux__figmas {
+.ux__persona-datos {
+  margin: 0 0 8px;
+  font-weight: 800;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+.ux__persona-bio {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.ux__dos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.ux__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ux__lista li {
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* recorrido: la línea de la izquierda marca cómo se sintió cada etapa */
+.ux__recorrido {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 6px;
+  gap: 26px;
+}
+.ux__recorrido li {
+  position: relative;
+  padding-left: 30px;
+}
+.ux__recorrido li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cherry);
+}
+.ux__recorrido li[data-animo='medio']::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 3px var(--cherry);
+}
+.ux__recorrido li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 22px;
+  bottom: -22px;
+  width: 2px;
+  background: color-mix(in srgb, var(--cherry) 35%, transparent);
+}
+.ux__recorrido p {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.ux__recorrido b {
+  font-weight: 800;
+  font-size: 11px;
+  text-transform: uppercase;
+  padding-top: 3px;
+}
+.ux__oportunidad {
+  color: var(--cherry);
+  font-weight: 600;
+}
+
+/* arquitectura: el inicio arriba y sus siete ramas */
+.ux__arbol {
+  list-style: none;
+  margin: 0 0 40px;
+  padding: 18px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 22px 20px;
+  border-top: 2px solid var(--cherry);
+}
+.ux__arbol > li h4 {
+  color: var(--cherry);
+}
+.ux__arbol ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 12px;
+  border-left: 1px solid currentColor;
+}
+.ux__arbol ul li {
+  padding: 3px 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.ux__test {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 28px;
+  padding: 24px;
+  background: var(--cherry);
+  color: var(--claro, #fdeef1);
+  border-radius: 4px;
+}
+.ux__test p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.ux__test strong {
+  display: block;
+  font-weight: 900;
+  font-stretch: 62%;
+  font-size: clamp(56px, 5vw, 80px);
+  line-height: 0.9;
+}
+.ux__test q {
+  grid-column: 1 / -1;
+  font-size: 15px;
+  line-height: 1.45;
+  quotes: '“' '”';
+}
+
+/* task flow: una línea con cada paso */
+.ux__flujo {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.ux__flujo li {
+  position: relative;
+  padding: 0 0 18px 30px;
+  font-weight: 600;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.3;
+}
+.ux__flujo li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cherry);
+}
+.ux__flujo li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 18px;
+  bottom: 0;
+  width: 2px;
+  background: color-mix(in srgb, var(--cherry) 35%, transparent);
+}
+.ux__flujo li:first-child,
+.ux__flujo li:last-child {
+  color: var(--cherry);
+}
+
+/* voz: cuatro ideas */
+.ux__voz {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 28px;
+}
+.ux__voz li {
+  padding-top: 12px;
+  border-top: 2px solid currentColor;
+}
+.ux__voz h4 {
+  font-weight: 900 !important;
+  font-stretch: 62%;
+  font-size: clamp(30px, 2.8vw, 42px) !important;
+  line-height: 0.95;
+  color: var(--cherry);
+}
+.ux__voz p {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.ux__como {
+  font-style: italic;
+}
+
+@media (max-width: 860px) {
+  .ux__cabeza,
+  .ux__caso {
+    grid-template-columns: 1fr;
+  }
+  .ux__celu {
+    display: none;
+  }
+  .ux__en-celu {
+    display: block;
+    width: min(46%, 200px);
+    height: auto;
+    margin: 0 0 32px;
+    border-radius: 18px;
+    box-shadow: 0 0 0 5px var(--bordo);
+  }
+  .ux__etapa {
+    min-height: 0;
+    padding: 64px 0;
+  }
+  .ux__dos,
+  .ux__voz {
+    grid-template-columns: 1fr;
+  }
+  .ux__citas li:nth-child(2) q {
+    margin-left: 0;
+    text-align: left;
+  }
+  .ux__arbol {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ux__marco img {
+    transition: none;
+    transform: none;
+  }
 }
