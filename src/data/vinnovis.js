@@ -16,7 +16,7 @@ export const intro =
 export const ficha = [
   ['Proyecto', 'Final de Diseño UX/UI Avanzado (Coderhouse)'],
   ['Hice', 'Investigación, arquitectura, flujos, UX writing e interfaz'],
-  ['Herramientas', 'Figma, UXtweak'],
+  ['Herramientas', 'Figma'],
 ]
 
 // pantallas finales (431 × 930), en /public/img/vinnovis
