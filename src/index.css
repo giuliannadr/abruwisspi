@@ -310,7 +310,7 @@ figure {
   bottom: 24px;
   margin: 0;
   padding: 8px 10px;
-  max-width: 24ch;
+  white-space: nowrap; /* las dos frases a la misma altura: en compu, una línea cada una */
   color: var(--bordo);
   background: rgba(246, 211, 218, 0.9);
 }
@@ -356,19 +356,21 @@ figure {
     height: 80svh;
     margin-left: calc(80svh * 691 / 1088 * -0.5);
   }
-  /* en celu la caja entera va dentro del margen (en compu se corre 10px para alinear el texto) */
+  /* en celu la caja entera va dentro del margen (en compu se corre 10px para alinear el texto)
+     y las dos frases van en dos líneas, para que las cajas tengan la misma altura */
   .portada__bajada {
     bottom: 16px;
-    max-width: calc(60% - var(--m));
     font-size: 12px;
-    text-wrap: balance;
+    white-space: normal;
   }
   .portada__bajada--izq {
     left: var(--m);
+    width: 200px; /* "Diseño de / comunicación visual" */
+    text-wrap: balance;
   }
   .portada__bajada--der {
     right: var(--m);
-    max-width: calc(40% - var(--m) - 8px);
+    width: min-content; /* "Diseño / UX/UI" */
   }
 }
 
