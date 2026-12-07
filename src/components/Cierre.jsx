@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { site } from '../data/site'
 import { reduce } from '../lib/motion'
 
@@ -9,6 +9,25 @@ const anio = new Date().getFullYear()
 
 export default function Cierre() {
   const fluo = useRef(null)
+  const [copiado, setCopiado] = useState(false)
+  const tCopiado = useRef(0)
+
+  // En compu, mailto: no abre nada si no hay un programa de mail instalado (casi todos usan
+  // Gmail en el navegador): ahí el click copia la dirección. En celu sigue abriendo la app de mail.
+  const tocarMail = async (e) => {
+    if (!matchMedia('(pointer: fine)').matches || !navigator.clipboard) return
+    e.preventDefault()
+    try {
+      await navigator.clipboard.writeText(site.mail)
+    } catch {
+      location.href = `mailto:${site.mail}`
+      return
+    }
+    setCopiado(true)
+    clearTimeout(tCopiado.current)
+    tCopiado.current = setTimeout(() => setCopiado(false), 2200)
+  }
+  useEffect(() => () => clearTimeout(tCopiado.current), [])
 
   useEffect(() => {
     const el = fluo.current
@@ -54,15 +73,31 @@ export default function Cierre() {
           Para proyectos o para charlar de diseño.
         </p>
         <ul className="cierre__links">
-          {links.map((l, i) => (
-            <li key={l.nombre} data-reveal style={{ '--i': i + 2 }}>
-              <a href={l.href} target={l.href?.startsWith('http') || l.href?.endsWith('.pdf') ? '_blank' : undefined} rel="noreferrer">
-                <span>{l.nombre}</span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" strokeWidth="2.4" /></svg>
-              </a>
-            </li>
-          ))}
+          {links.map((l, i) => {
+            const esMail = l.nombre === 'Mail'
+            const listo = esMail && copiado
+            return (
+              <li key={l.nombre} data-reveal style={{ '--i': i + 2 }}>
+                <a
+                  href={l.href}
+                  target={l.href?.startsWith('http') || l.href?.endsWith('.pdf') ? '_blank' : undefined}
+                  rel="noreferrer"
+                  title={esMail ? site.mail : undefined}
+                  onClick={esMail ? tocarMail : undefined}
+                  className={listo ? 'es-copiado' : undefined}
+                >
+                  <span>{listo ? 'Mail copiado' : l.nombre}</span>
+                  {listo ? (
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.4" /></svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" strokeWidth="2.4" /></svg>
+                  )}
+                </a>
+              </li>
+            )
+          })}
         </ul>
+        <p className="sr-only" aria-live="polite">{copiado ? `Copiaste ${site.mail}` : ''}</p>
         <div className="cierre__legal">
           <span>{site.nombreCompleto}, {anio}</span>
           <span>Diseño de comunicación visual y UX/UI</span>
